@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolyGlot - Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path d="m5 8 6 6" />
+                    <path d="m4 14 6-6 2-3" />
+                    <path d="M2 5h12" />
+                    <path d="M7 2h1" />
+                    <path d="m22 22-5-10-5 10" />
+                    <path d="M14 18h6" />
+                </svg>
+                <h1>PolyGlot</h1>
+            </div>
+            <p class="subtitle">Translate text seamlessly across languages in real-time</p>
+        </header>
+
+        <!-- Main Translation Card -->
+        <main class="translator-card">
+            <!-- Source Side -->
+            <div class="translator-panel source-panel">
+                <div class="panel-header">
+                    <div class="select-wrapper">
+                        <select id="source-lang" aria-label="Source Language">
+                            <!-- Populated by JavaScript -->
+                        </select>
+                        <div class="select-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-area-container">
+                    <textarea id="source-text" placeholder="Type or paste text to translate..." maxlength="5000" spellcheck="true"></textarea>
+                    <button class="clear-btn" id="clear-text" aria-label="Clear input text" title="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+
+                <div class="panel-footer">
+                    <div class="action-buttons">
+                        <button class="icon-btn" id="source-speak" aria-label="Listen to source text" title="Listen">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-speak"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        </button>
+                        <button class="icon-btn" id="source-copy" aria-label="Copy source text" title="Copy to Clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        </button>
+                    </div>
+                    <div class="character-counter">
+                        <span id="char-count">0</span> / 5000
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interaction Divider (Swap button & visual separator) -->
+            <div class="translator-divider">
+                <button id="swap-languages" aria-label="Swap source and target languages" title="Swap Languages">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="swap-icon">
+                        <path d="m17 3 4 4-4 4" />
+                        <path d="M3 7h18" />
+                        <path d="m7 21-4-4 4-4" />
+                        <path d="M21 17H3" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Target Side -->
+            <div class="translator-panel target-panel">
+                <div class="panel-header">
+                    <div class="select-wrapper">
+                        <select id="target-lang" aria-label="Target Language">
+                            <!-- Populated by JavaScript -->
+                        </select>
+                        <div class="select-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-area-container">
+                    <div class="translation-loader" id="loader" aria-hidden="true">
+                        <div class="spinner"></div>
+                    </div>
+                    <textarea id="target-text" placeholder="Translation will appear here..." readonly></textarea>
+                </div>
+
+                <div class="panel-footer">
+                    <div class="action-buttons">
+                        <button class="icon-btn" id="target-speak" aria-label="Listen to translated text" title="Listen" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-speak"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        </button>
+                        <button class="icon-btn" id="target-copy" aria-label="Copy translated text" title="Copy to Clipboard" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        </button>
+                    </div>
+                    <!-- Action translate trigger button for users who prefer click over typing -->
+                    <button id="translate-btn" class="primary-btn">
+                        Translate
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer / Credits -->
+        <footer class="app-footer">
+            <p>Made with &hearts; using HTML, CSS, and Vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast-notification" aria-live="polite">
+        Text copied to clipboard!
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
