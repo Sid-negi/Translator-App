@@ -1,0 +1,26 @@
+# Project Dependencies
+
+# Core Dependencies (from package.json)
+# These are typically managed by npm, not requirements.txt
+# This file is kept for compatibility with tools that expect requirements.txt
+
+# Production Dependencies
+# axios=^1.6.0
+# react=^18.2.0
+# react-dom=^18.2.0
+
+# Development Dependencies
+# @types/react=^18.2.0
+# @types/react-dom=^18.2.0
+# eslint=^8.56.0
+# typescript=^5.3.0
+# vitest=^1.2.0
+
+# Python Dependencies (if any Python code exists in FAQChatbot/)
+# For Python projects, use this format:
+# requests==2.31.0
+# flask==2.3.2
+# python-dotenv==1.0.0
+
+# Note: This is a Node.js project, so package.json is the primary dependency file.
+# requirements.txt is provided for compatibility with tools expecting it.
